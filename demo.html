@@ -1,0 +1,31 @@
+<!-- 请生成一个登录的HTML页 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- 兼容IE浏览器，让IE使用最新渲染引擎 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录表单</title>
+</head>
+<body>
+    <h1>用户登录</h1>
+    <!-- form表单：
+         action="/login"：提交地址，后端接口地址（后端接收登录数据的路由）
+         method="post"：提交方式POST，密码不会暴露在地址栏，登录一般用POST
+    -->
+    <form action="/login" method="post">
+        <label for="username">用户名:</label>
+        <!-- type="text"：普通文本输入框
+             id="username"：给label绑定用
+             name="username"：【重点】后端接收参数的名字，提交的时候传给后端
+             required：HTML原生校验，不能为空，不填点提交会自动提示
+        -->
+        <input type="text" id="username" name="username" required><br><br>
+        <label for="password">密码:</label>
+        <!-- type="password"：密码框，输入内容变成黑点隐藏 -->
+        <input type="password" id="password" name="password" required><br><br>
+        <input type="submit" value="登录">
+    </form>
+</body>
+</html>

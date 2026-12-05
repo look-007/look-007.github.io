@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a{
+            display: inline-block;
+            width: 150px;
+            height: 40px;
+            background-color: red;
+            text-decoration: none;
+            color: white;
+            font-weight: bolder;
+            text-align: center;
+            line-height: 40px;
+        }
+
+        .top,.bottom {
+            width: 100%;
+            height: 50px;
+            background-color: gray;
+        }
+        .center{
+            width: 100%;
+            height: 500px;
+            position: relative;
+        }
+       .left{
+        width: 80%;
+        height: 500px;
+        background-color: red;
+        /*float: left;*/
+        /*display: inline-block;*/
+        position: absolute;
+        left: 0px;
+       }
+        .right{
+        width: 18%;
+        height: 500px;
+        background-color: blue;
+        /*float: right;*/
+         /*display: inline-block;*/
+        position: absolute;
+        right: 0px;
+       }
+    </style>
+    </style>
+</head>
+<body>
+    <a href="#">链接一</a>
+    <a href="#">链接二</a>
+    <a href="#">链接三</a>
+    <a href="#">链接四</a>
+
+    <hr>
+    <div class="top"></div>
+    <div class="center">
+        <div class="left"></div>
+        <div class="right"></div>
+    </div>
+    <div class="bottom"></div>
+    </body>
+</html>

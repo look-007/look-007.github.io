@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--2.内部样式-->
+    <style>
+    h1{
+        text-align:center;
+        color:rgb(255, 0, 106);
+    }
+    </style>
+    </head>
+    <!--1.外部样式-->
+    <link rel="stylesheet" href="./css/index.css">
+<body>
+    <h1>绿色助农</h1>
+    <h2 style="font-size:70px;">本期主推</h2>
+    <p>产地直供，现摘现发，坏果包赔</p>
+    <p>
+        本期价格:
+        <span style="color: rgb(241, 71, 19);">9.9元/斤</span>
+    </p>
+    <h3>产品介绍语音</h3>
+    <!--音频 
+    src属性：音频文件路径
+    controls属性:显示视频播放控件
+    autoplay属性：自动播放
+    muted属性：静音播放
+    loop属性：循环播放
+    with属性：视频宽度
+    height属性：视频高度
+    poster属性：视频封面(视频播放前显示的图片,设置了
+    autplay会导致poster失效)
+    -->
+    <audio src="./video/demo (1).mp3"
+    controls="controls"></audio>
+    <h3>产地实景</h3>
+    <video src="./video/movie (1).mp4" controls
+    width="400" height="140" loop muted
+    poster="./images/banner.png"></video>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .color{
+            color:red;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <p id="p1">这是段落文本内容</p>
+    <span name="demo">这是span文本</span>
+    <button onclick="handleClick()">点击更改文本内容</button>
+    <button id="btn2">点击更改文本样式</button>
+
+    <hr>
+    <img src="./images/pt_big.png" alt="图片" style="width: 100px;">
+    <button id="btn3" onclick="handleToggleImg()">切换图片</button>
+
+    <hr>
+    <ul>
+        <li>红烧肉</li>
+        <li>鱼香肉丝</li>
+        <li>宫保鸡丁</li>
+    </ul>
+    <button id="btn4" onclick="handleAdd()">更改菜单</button>
+    <script>
+        var li1=document.querySelector("li:nth-child(1)");
+        var li2=document.querySelector("li:nth-child(2)");
+        var li3=document.querySelector("li:nth-child(3)");
+        var flag=true;
+        function handleAdd(){
+          if(flag==true){
+            li1.innerText="糖醋排骨";
+            li2.innerText="麻辣香锅";
+            li3.innerText="糖醋里脊";
+            
+          }else{
+            li1.innerText="红烧肉";
+            li2.innerText="鱼香肉丝";
+            li3.innerText="宫保鸡丁";
+            
+        }
+            flag=!flag;
+    }
+
+       
+        
+
+
+        //点击按钮切换图片
+        //1.定义变量保存图片地址
+        
+        var src1="./images/pt_big.png";
+        var src2="./images/ht_big.png";
+        //2.获取img元素
+        var img=document.querySelector("img");
+        //3.定义标志变量，保存图片状态
+        var flag=true;
+
+        function handleToggleImg(){
+            if(flag==true){
+                img.src=src1;
+            }else{
+                img.src=src2;
+            }
+            flag=!flag;
+        }
+
+
+        //自定义第2个按钮的事件处理函数
+        var btn2=document.querySelector("#btn2");
+        //给添加事件监听，并绑定到事件处理函数
+        btn2.addEventListener("click",function(){
+            //给p和span元素添加样式
+            document.querySelector("#p1").className="color";
+            document.querySelector("span").classList.add("color");
+        })          
+            
+        
+        /*1.获取p元素对象
+        2.给按钮添加点击事件并绑定事件处理函数
+        3.更改p元素对象的文本内容
+        */
+       // 1.获取p元素对象
+       // var p1=document.getElementById("p1");
+       // var p1=document.getElementsByTagName("p")[0];
+       // var p1=document.querySelector("#p1");
+       // var p1=document.querySelector("p");
+       // var p1=document.querySelector("body p");
+       // var p1=document.querySelector("body>p");
+       var p1=document.querySelector("p:nth-child(1)");
+       //获取span元素对象
+       // var span1=document.getElementsByName("demo")[0];
+       // var span1=document.querySelector("span");
+       // var span1=document.querySelector("span[name='demo']");
+       // var span1=document.querySelector("p+span");
+        var span1=document.querySelector("p~span");
+       // 2.给按钮添加点击事件并绑定事件处理函数
+       //给button添加onclick属性，并指定事件处理函数
+       // 3.更改p元素对象的文本内容
+       function handleClick(){
+           p1.innerText="<b>你好，JavaScript</b>";
+           span1.innerHTML="<b>你好</b>";
+       }
+    </script>
+</body>
+</html>

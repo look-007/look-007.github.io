@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--表单
+    action:表单提交的地址
+    method:表单的请求方式 get/post,默认get
+    -->
+    <form action="./demo1.html" method="post">
+        <!--单行文本框-->
+        用户名：<input type="text" id="umane" name="username" value="张三" maxlength="10" disabled>
+     <br>
+     <label for="umane2">用户名：</label>
+     <input type="text" id="umane2" name="username" placeholder="请输入姓名" required>
+      <br>
+      <!--密码框-->
+      密码：<input type="password" name="password" id="">
+      <br>
+      <!--单选按钮,name-相同才能实现单选-->
+      性别：<input type="radio" name="gender" id="" value="男" checked>男
+            <input type="radio" name="gender" id="" value="女">女
+            <br>
+      <!--复选框-->
+      爱好：<input type="checkbox" name="hobby" id=""  checked="true" value="爬山">爬山
+            <input type="checkbox" name="hobby" id="" value="阅读">阅读
+            <input type="checkbox" name="hobby" id="" value="游戏">游戏
+            <input type="checkbox" name="hobby" id="" value="唱歌">唱歌
+      <br>
+      <!--下拉列表-->
+      省份：<select name="" id="">
+        <option value="1">湖南省</option>
+        <option value="2">湖北省</option>
+        <option value="2">四川省</option>
+        <option value="3" selected>广州省</option>
+      </select>
+      <br>
+      <!--文件域(多行文本框)-->
+      个人介绍：<textarea name="des" id=""></textarea>
+      <br>
+       <br>
+       <!--隐藏域-->
+       隐藏文本：<input type="hidden" name="hid" value="123">
+       <br>
+       <!--文件上传, multiple：多个文件-->
+       请上传：<input type="file" name="" id="" multiple>
+       <br>
+       <!--图片-->
+       图片：<input type="image" src="" alt="">
+       <br>
+       <!--颜色-->
+       颜色：<input type="color" name="" id="">
+       <br>
+       <!--日期-->
+       日期：<input type="date" name="" id="">
+       <br>
+       <!--数字-->
+       数字：<input type="number" name="" id="">
+       <br>
+       <!--邮箱，自带校验-->
+       邮箱：<input type="email" name="" id="">
+      <!--提交，提交表单-->
+      <input type="submit" value="提交" onsubmit="">
+
+     
+       <input type="submit" value="提交">
+       <input type="reset" value="重置">
+      <input type="button" value="普通按钮" onclick="alert('你好')">
+    </form>
+</body>
+</html>

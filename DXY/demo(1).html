@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        span{
+            display: inline;/*行内元素的默认值;*/
+            background-color: red;
+            width: 200px;/*行内元素设置宽高无效*/
+            height: 200px;
+        }
+
+        div{
+            display: block;/*块级元素的默认值;*/
+            background-color: blue;
+            width: 200px;
+            height: 200px;
+            color: white;
+        }
+
+        img{
+            display: inline-block;/*行内块状元素的默认值;*/
+            width: 270px;
+            height: 270px;
+        }
+
+        #div1{
+            box-sizing: content-box;/*盒模型，默认值*/
+            background-color: azure;
+            width: 300px;/*内容区的宽度*/
+            height: 300px;/*内容区的高度*/
+            border: 3px solid red;/*边框*/
+            padding: 10px;/*上右下左内边距*/
+            margin: 10px;/*上右下左外边距*/
+            /*margin: 10px 20px;上下10px，左右20px*/
+            /*margin: 10px 20px 30px;上10px，左右20px，下30px*/
+            /*margin: 10px 20px 30px 40px;上10px，右20px，下30px，左40px*/
+            /*计算盒子的宽度？
+            盒子的宽度=内容区宽度+左右边框宽度+左右内边距宽度
+            300+10*2+3*2=326px
+            */
+        }
+
+        /*垂直方向上的margin会发生重叠，以较大值优先。
+        水平方向不会重叠。*/
+         #div2{
+            box-sizing: border-box;
+            background-color: azure;
+            width: 300px;
+            height: 300px;
+            border: 3px solid red;/*边框*/
+            padding: 10px;/*内边距*/
+            margin: 10px;/*外边距*/
+            /*计算内容的宽度？
+            内容区宽度=盒子的宽度-左右边框宽度-左右内边距宽度
+            300-10*2-3*2=274px
+            */
+            /*overflow: hidden;隐藏溢出*/
+            /*overflow: scroll;滚动条*/
+        }
+         #father{
+            position: static;/*默认值，元素按照正常的文档流进行排列,静态定位，流式布局。*/
+            width: 500px;
+            height:500px;
+            border: 5px solid red;/*边框*/
+            background-color: aliceblue;
+            color: black;
+        }
+         #son1{
+            /*绝对定位的参照物是离它最近的设了非static定位的祖先元素。*/
+            position: absolute;/*绝对定位，脱离文档流，不占据空间。*/
+            border: 5px dashed yellow;
+            top: 300px;/*偏移量：距离定位父元素上边距的距离*/
+            left: 200px;/*偏移量：距离定位父元素左边距的距离*/
+         }
+         #son2{
+            /*相对定位的参照物是自己原来的位置。*/
+            position: relative;/*相对定位，不脱离文档流，占据空间。*/
+            border: 5px dashed rgb(116, 199, 119);
+            margin: 10px;
+            right: 100px;/*偏移量：距离自己原来右边的距离*/
+         }
+
+         #son3{
+            position: fixed;/*固定定位，脱离文档流，不占据空间。*/
+            bottom: 10px;/*偏移量：距离定位父元素下边距的距离*/
+            right: 10px;/*偏移量：距离定位父元素左边距的距离*/
+         }
+         #son4{
+             border: 4px solid blue;
+             background-color: azure;
+             float: left;
+             color: blueviolet;
+         }
+          #son5{
+             border: 4px solid red;
+             background-color: rgb(231, 222, 124);
+             width: 200px;
+             float: right;
+             color: blueviolet;
+         }
+    </style>
+</head>
+<body>
+    <!--元素的类型:行内元素、块状元素、行内块状元素-->
+    <span>行内元素</span><span>行内元素</span><span>行内元素</span>
+    <div>块级元素</div>
+    <br>
+    <div>块级元素</div>
+    <img src="./images/ht_big.png" alt="行内块状元素">
+    <img src="./images/pt_big.png" alt="行内块状元素">
+
+    <hr>
+    <!--盒子-->
+    <div id="div1"></div>
+    <div id="div2">
+    <img src="./images/ht_big.png" alt="行内块状元素">
+    </div>
+    <hr>
+    <!---定位-->
+    <div id="father">
+        <div id="son1"></div>
+        <div id="son2"></div>
+    <div id="son3" style="width: 300px;"></div>
+ </div>
+<hr>
+<!--浮动-->
+<div id="father">sdhhjkskharjtkfhyherjfglw5jjsdhhjkskharjtkfhyherjfglw5jjsdhhjkskharjtkfhyherjfglw5jj
+    <div id="son4">
+        sdhhjkskharjtkfhyherjfglw5jj</div>
+    <div id="son5">
+        sdhhjkskharjtkfhyherjfglw5jj</div>
+    
+</div>
+</body>
+</html>
